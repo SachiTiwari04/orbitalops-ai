@@ -1,11 +1,16 @@
 from fastapi import FastAPI
 
+from app.api.health import router as health_router
+from app.core.constants import APP_VERSION
+
 
 app = FastAPI(
     title="OrbitalOps AI",
     description="AI-powered Mission Operations Platform",
-    version="0.1.0",
+    version=APP_VERSION,
 )
+
+app.include_router(health_router)
 
 
 @app.get("/")
