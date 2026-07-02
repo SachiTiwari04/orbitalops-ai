@@ -1,7 +1,10 @@
 from datetime import datetime
 from enum import Enum
+from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.models.telemetry import HealthStatus
 
 
 class CommunicationStatus(str, Enum):
@@ -66,3 +69,40 @@ class SpacecraftTelemetryPacket(BaseModel):
     thermal: ThermalTelemetry
     communication: CommunicationTelemetry
     propulsion: PropulsionTelemetry
+
+
+class TelemetryCreate(BaseModel):
+    """Telemetry payload accepted by the API."""
+
+    satellite_id: UUID
+    battery: int
+    temperature: float
+    voltage: float
+    current: float
+    latitude: float
+    longitude: float
+    altitude: float
+    speed: float
+    health_status: HealthStatus
+    signal_strength: int
+    timestamp: datetime | None = None
+
+
+class TelemetryResponse(BaseModel):
+    """Telemetry payload returned by the API."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    satellite_id: UUID
+    battery: int
+    temperature: float
+    voltage: float
+    current: float
+    latitude: float
+    longitude: float
+    altitude: float
+    speed: float
+    health_status: HealthStatus
+    signal_strength: int
+    timestamp: datetime
