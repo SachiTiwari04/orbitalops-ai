@@ -6,6 +6,7 @@ import pytest
 
 from app.models.satellite import OrbitType, SatelliteStatus, SatelliteType
 from app.models.telemetry import HealthStatus
+from app.models.ground_station import AntennaType, FrequencyBand, GroundStationStatus
 
 
 @pytest.fixture
@@ -94,4 +95,52 @@ def satellite_payload():
         "design_life_years": 5,
         "dry_mass_kg": 420.5,
         "description": "Demo satellite for mission operations workflows.",
+    }
+
+
+@pytest.fixture
+def ground_station_id():
+    return uuid4()
+
+
+@pytest.fixture
+def ground_station_sample(ground_station_id):
+    now = datetime.now(UTC)
+    return SimpleNamespace(
+        id=ground_station_id,
+        name="Houston Operations Center",
+        code="HOU-01",
+        description="Primary telemetry downlink.",
+        organization="OrbitalOps",
+        country="USA",
+        city="Houston",
+        latitude=29.5502,
+        longitude=-95.097,
+        altitude_m=10.5,
+        antenna_type=AntennaType.PARABOLIC,
+        frequency_band=FrequencyBand.S,
+        max_range_km=3000.0,
+        status=GroundStationStatus.ACTIVE,
+        created_at=now,
+        updated_at=now,
+        deleted_at=None,
+    )
+
+
+@pytest.fixture
+def ground_station_payload():
+    return {
+        "name": "Houston Operations Center",
+        "code": "HOU-01",
+        "description": "Primary telemetry downlink.",
+        "organization": "OrbitalOps",
+        "country": "USA",
+        "city": "Houston",
+        "latitude": 29.5502,
+        "longitude": -95.097,
+        "altitude_m": 10.5,
+        "antenna_type": "PARABOLIC",
+        "frequency_band": "S",
+        "max_range_km": 3000.0,
+        "status": "ACTIVE",
     }

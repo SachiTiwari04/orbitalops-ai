@@ -15,6 +15,14 @@ from app.crud.telemetry import (
     get_telemetry_by_id,
     get_telemetry_history,
 )
+from app.crud.ground_station import (
+    archive_ground_station,
+    create_ground_station,
+    get_ground_station_by_code,
+    get_ground_station_by_id,
+    list_ground_stations,
+    update_ground_station,
+)
 
 
 __all__ = [
@@ -31,4 +39,10 @@ __all__ = [
     "get_telemetry_history",
     "list_satellites",
     "update_satellite",
+    "archive_ground_station",
+    "create_ground_station",
+    "get_ground_station_by_code",
+    "get_ground_station_by_id",
+    "list_ground_stations",
+    "update_ground_station",
 ]
