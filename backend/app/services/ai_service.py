@@ -9,8 +9,9 @@ from uuid import UUID
 
 from app.ai.diagnosis import DiagnosisResult, SatelliteContext
 from app.ai.engine import AIDiagnosticEngine
+from app.ai.gemini_provider import GeminiProvider
 from app.ai.interfaces import AIDiagnosticProvider
-from app.ai.providers import MockProvider
+from app.core.ai_config import AIConfig
 from app.database import DatabaseSession
 from app.services import digital_twin_service, satellite_service
 
@@ -18,11 +19,11 @@ from app.services import digital_twin_service, satellite_service
 def get_ai_provider() -> AIDiagnosticProvider:
     """Factory for the AI Provider.
     
-    Currently returns the deterministic MockProvider. Future sprints
-    can swap this out for concrete implementations (e.g. GeminiProvider)
-    without modifying the orchestration logic.
+    Loads configuration from environment variables and returns a fully
+    initialized GeminiProvider, abstracting the SDK from the orchestration logic.
     """
-    return MockProvider()
+    config = AIConfig.load_from_env()
+    return GeminiProvider(config=config)
 
 
 def generate_satellite_diagnosis(db: DatabaseSession, satellite_id: UUID) -> DiagnosisResult:

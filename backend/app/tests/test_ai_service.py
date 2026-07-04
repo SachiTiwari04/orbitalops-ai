@@ -36,6 +36,11 @@ def test_generate_satellite_diagnosis_success(
     monkeypatch, override_db, digital_twin_satellite, mock_dt_state
 ):
     monkeypatch.setattr(
+        ai_service,
+        "get_ai_provider",
+        lambda: None
+    )
+    monkeypatch.setattr(
         satellite_service,
         "get_satellite_record",
         lambda db, sat_id: digital_twin_satellite,
@@ -113,6 +118,12 @@ def test_generate_satellite_diagnosis_provider_unavailable(
         lambda db, sat_id: mock_dt_state,
     )
     
+    monkeypatch.setattr(
+        ai_service,
+        "get_ai_provider",
+        lambda: None
+    )
+    
     def raise_provider_error(*args, **kwargs):
         raise ProviderUnavailableError("Simulated offline")
         
@@ -126,8 +137,4 @@ def test_generate_satellite_diagnosis_provider_unavailable(
         ai_service.generate_satellite_diagnosis(override_db, digital_twin_satellite.id)
 
 
-def test_get_ai_provider_returns_mock():
-    """Verify the factory defaults to MockProvider (for Sprint 6B)."""
-    provider = ai_service.get_ai_provider()
-    from app.ai.providers import MockProvider
-    assert isinstance(provider, MockProvider)
+
