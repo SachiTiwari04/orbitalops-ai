@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.health import router as health_router
+from app.api.satellite import router as satellite_router
 from app.api.telemetry import router as telemetry_router
 from app.core.constants import APP_VERSION
 
@@ -12,6 +13,7 @@ app = FastAPI(
 )
 
 app.include_router(health_router)
+app.include_router(satellite_router)
 app.include_router(telemetry_router)
 
 

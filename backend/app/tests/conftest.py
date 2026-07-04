@@ -4,6 +4,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.models.satellite import OrbitType, SatelliteStatus, SatelliteType
 from app.models.telemetry import HealthStatus
 
 
@@ -51,4 +52,46 @@ def telemetry_payload(satellite_id):
         "health_status": "HEALTHY",
         "signal_strength": 91,
         "timestamp": datetime.now(UTC).isoformat(),
+    }
+
+
+@pytest.fixture
+def satellite_sample(satellite_id):
+    now = datetime.now(UTC)
+    return SimpleNamespace(
+        id=satellite_id,
+        name="OPS-DEMO-1",
+        norad_id=59001,
+        cospar_id="2026-001A",
+        mission_name="OrbitalOps Demo",
+        satellite_type=SatelliteType.EARTH_OBSERVATION,
+        orbit_type=OrbitType.LEO,
+        status=SatelliteStatus.ACTIVE,
+        operator="OrbitalOps",
+        manufacturer="OrbitalOps Aerospace",
+        launch_date=None,
+        design_life_years=5,
+        dry_mass_kg=420.5,
+        description="Demo satellite for mission operations workflows.",
+        created_at=now,
+        updated_at=now,
+        deleted_at=None,
+    )
+
+
+@pytest.fixture
+def satellite_payload():
+    return {
+        "name": "OPS-DEMO-1",
+        "norad_id": 59001,
+        "cospar_id": "2026-001A",
+        "mission_name": "OrbitalOps Demo",
+        "satellite_type": "EARTH_OBSERVATION",
+        "orbit_type": "LEO",
+        "status": "ACTIVE",
+        "operator": "OrbitalOps",
+        "manufacturer": "OrbitalOps Aerospace",
+        "design_life_years": 5,
+        "dry_mass_kg": 420.5,
+        "description": "Demo satellite for mission operations workflows.",
     }
