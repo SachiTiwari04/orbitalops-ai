@@ -26,6 +26,7 @@ class OrbitType(str, PythonEnum):
     GEO = "GEO"
     HEO = "HEO"
     POLAR = "POLAR"
+    SSO = "SSO"
     SUN_SYNCHRONOUS = "SUN_SYNCHRONOUS"
 
 

@@ -1,4 +1,8 @@
+from dotenv import load_dotenv
 from fastapi import FastAPI
+
+# Load .env file at application startup
+load_dotenv()
 
 from app.api.health import router as health_router
 from app.api.satellite import router as satellite_router

@@ -1,16 +1,19 @@
 import os
 from collections.abc import Generator
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
+# Load environment variables from .env file
+load_dotenv()
 
 Base = declarative_base()
 DatabaseSession = Session
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://localhost/orbitalops_ai",
+    "postgresql+psycopg2://postgres:postgres@localhost:5432/orbitalops",
 )
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
