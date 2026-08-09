@@ -1,0 +1,57 @@
+/* --- Chart Container (DS-2 Enhanced) --- */
+.chart-container {
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(var(--glass-blur));
+  overflow: hidden;
+}
+
+.chart-container-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chart-container-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chart-container-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.chart-container-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin: 0;
+}
+
+.chart-container-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-container-body {
+  padding: var(--space-4);
+  min-height: 220px;
+  height: auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/*
+ * When the body contains a DataStateOverlay, center it.
+ * When it contains a chart, allow the chart to fill naturally.
+ */
+.chart-container-body > .data-state-overlay {
+  min-height: 160px;
+}

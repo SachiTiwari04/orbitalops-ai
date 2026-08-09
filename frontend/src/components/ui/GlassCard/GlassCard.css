@@ -1,0 +1,181 @@
+/* ============================================================
+   GlassCard — glass-morphism container for dashboard panels
+   ============================================================ */
+
+.glass-card-component {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+  overflow: hidden;
+}
+
+.glass-card-component:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-glow-blue);
+}
+
+/* Animated border glow variant */
+.glass-card-component.glow-border {
+  animation: borderGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+  0% {
+    border-color: var(--glass-border);
+    box-shadow: none;
+  }
+  100% {
+    border-color: rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.06);
+  }
+}
+
+/* ---- Header ---- */
+.glass-card-header {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.glass-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glass-card-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.glass-card-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  line-height: 1.4;
+}
+
+/* ---- Body ---- */
+.glass-card-body {
+  padding: var(--space-4);
+  flex: 1;
+}
+
+/* Skeleton Loading */
+.glass-card-skeleton {
+  color: var(--color-text-tertiary);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Footer Section */
+.glass-card-footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Variants */
+.variant-outlined {
+  border: 1px solid var(--color-border-hover);
+  background: transparent;
+}
+
+.variant-critical {
+  border-color: rgba(255, 68, 102, 0.5);
+  box-shadow: var(--shadow-glow-red);
+}
+
+.variant-metric .glass-card-body {
+  padding: 0;
+}
+
+/* Interactive */
+.glass-card-component.interactive:hover {
+  border-color: var(--color-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+/* ---- Status indicator ---- */
+.glass-card-status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Nominal */
+.status-nominal {
+  color: var(--color-accent-green);
+}
+.status-nominal .status-dot {
+  background: var(--color-accent-green);
+  box-shadow: 0 0 6px var(--color-accent-green);
+}
+
+/* Warning */
+.status-warning {
+  color: var(--color-accent-amber);
+}
+.status-warning .status-dot {
+  background: var(--color-accent-amber);
+  box-shadow: 0 0 6px var(--color-accent-amber);
+}
+
+/* Critical */
+.status-critical {
+  color: var(--color-accent-red);
+}
+.status-critical .status-dot {
+  background: var(--color-accent-red);
+  box-shadow: 0 0 6px var(--color-accent-red);
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+
+/* ---- Fade-in animation ---- */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

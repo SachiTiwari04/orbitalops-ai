@@ -1,0 +1,96 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--glass-border);
+}
+
+.timeline-event {
+  display: flex;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.timeline-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.timeline-event.status-critical .timeline-marker {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+  box-shadow: var(--shadow-glow-red);
+}
+.timeline-event.status-warning .timeline-marker {
+  border-color: var(--color-accent-amber);
+  color: var(--color-accent-amber);
+}
+.timeline-event.status-success .timeline-marker,
+.timeline-event.status-nominal .timeline-marker {
+  border-color: var(--color-accent-green);
+  color: var(--color-accent-green);
+}
+.timeline-event.status-info .timeline-marker {
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.timeline-content {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  transition: filter 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.timeline-event:hover .timeline-content {
+  filter: brightness(1.15);
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.04);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-1);
+}
+
+.timeline-title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.timeline-time {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-family: var(--font-family-mono);
+}
+
+.timeline-description {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,289 @@
+/* ============================================================================
+   MissionHeader — Aerospace Mission Control Header Bar
+   ============================================================================ */
+
+.mission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 var(--space-4);
+  background: rgba(10, 14, 39, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+  z-index: 100;
+  gap: var(--space-4);
+}
+
+/* Subtle bottom glow line */
+.mission-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-blue) 20%,
+    var(--color-accent-blue) 80%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+/* --- Left Section --- */
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: default;
+}
+
+.logo-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-accent-blue);
+}
+
+.logo-ring {
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--color-accent-blue);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: rotateRing 12s linear infinite;
+}
+
+.logo-text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.logo-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+}
+
+.logo-suffix {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-blue);
+  padding: 1px 4px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.08em;
+}
+
+.header-divider-vertical {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.header-mission-name {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mission-label {
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.mission-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-blue);
+  letter-spacing: 0.04em;
+}
+
+/* --- Center Section --- */
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.header-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.timer-label {
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.timer-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Right Section --- */
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.header-connection-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: rgba(0, 255, 136, 0.06);
+  border: 1px solid rgba(0, 255, 136, 0.15);
+}
+
+.connection-icon.live {
+  color: var(--color-accent-green);
+}
+
+.connection-icon.offline {
+  color: var(--color-text-tertiary);
+}
+
+.connection-label {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-green);
+  letter-spacing: 0.08em;
+}
+
+.header-connection-status:has(.offline) {
+  background: rgba(90, 97, 120, 0.1);
+  border-color: rgba(90, 97, 120, 0.2);
+}
+
+.header-connection-status:has(.offline) .connection-label {
+  color: var(--color-text-tertiary);
+}
+
+.header-icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.header-icon-btn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-hover);
+}
+
+.header-icon-btn:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-red);
+  color: white;
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.header-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(170, 119, 255, 0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.header-avatar:hover {
+  border-color: var(--color-accent-blue);
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.header-avatar:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+.avatar-initials {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 1024px) {
+  .header-mission-name {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-center {
+    display: none;
+  }
+
+  .header-connection-status {
+    display: none;
+  }
+}

@@ -1,0 +1,117 @@
+/* ============================================================
+   OrbitalOps AI — Global Styles
+   Entry-point stylesheet; imports design-system layers and
+   sets baseline reset, body, scrollbar, and utility classes.
+   ============================================================ */
+
+@import './theme.css';
+@import './glass.css';
+@import './animations.css';
+
+/* === CSS Reset ============================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === Base ================================================== */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  font-family: var(--font-family-ui);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* === Custom Scrollbar ====================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.25);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.25) rgba(0, 0, 0, 0.2);
+}
+
+/* === Selection ============================================= */
+
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* === Focus Visible ========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+/* === Text Utilities ======================================== */
+
+.text-mono {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-accent {
+  color: var(--color-accent-blue);
+}
+
+.text-nominal {
+  color: var(--color-accent-green);
+}
+
+.text-warning {
+  color: var(--color-accent-amber);
+}
+
+.text-critical {
+  color: var(--color-accent-red);
+}
+
+/* === Screen Reader Only ==================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

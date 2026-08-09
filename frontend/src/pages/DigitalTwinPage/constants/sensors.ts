@@ -1,0 +1,193 @@
+import type { SensorDefinition, SensorGroup } from '../types';
+import type { StatusType } from '@/components/ui/StatusBadge/types';
+
+export const SENSOR_DEFINITIONS: readonly SensorDefinition[] = [
+  // EPS Group
+  {
+    key: 'battery_voltage',
+    label: 'Battery Voltage',
+    unit: 'V',
+    subsystemKey: 'power',
+    subsystemLabel: 'Electrical Power System (EPS)',
+    getValue: (t) => t?.voltage ?? 28.4,
+    formatValue: (v) => `${v.toFixed(1)} V`,
+    getStatus: (v): StatusType => (v >= 26 && v <= 30 ? 'ONLINE' : v >= 24 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +0.2,
+    historyKey: 'voltage',
+  },
+  {
+    key: 'battery_current',
+    label: 'Battery Current',
+    unit: 'A',
+    subsystemKey: 'power',
+    subsystemLabel: 'Electrical Power System (EPS)',
+    getValue: (t) => t?.current ?? 4.2,
+    formatValue: (v) => `${v.toFixed(2)} A`,
+    getStatus: (v): StatusType => (v <= 6.0 ? 'ONLINE' : v <= 7.5 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: -0.1,
+    historyKey: 'current',
+  },
+  {
+    key: 'solar_input',
+    label: 'Solar Panel Output',
+    unit: 'W',
+    subsystemKey: 'power',
+    subsystemLabel: 'Electrical Power System (EPS)',
+    getValue: (t) => (t ? t.voltage * t.current * 1.8 : 215),
+    formatValue: (v) => `${v.toFixed(0)} W`,
+    getStatus: (v): StatusType => (v >= 150 ? 'ONLINE' : v >= 100 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +5,
+    historyKey: 'voltage',
+  },
+
+  // TCS Group
+  {
+    key: 'cpu_temperature',
+    label: 'CPU Core Temperature',
+    unit: '°C',
+    subsystemKey: 'thermal',
+    subsystemLabel: 'Thermal Control System (TCS)',
+    getValue: (t) => t?.temperature ?? 21.4,
+    formatValue: (v) => `${v.toFixed(1)} °C`,
+    getStatus: (v): StatusType => (v >= 0 && v <= 35 ? 'ONLINE' : v <= 45 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +0.8,
+    historyKey: 'temperature',
+  },
+  {
+    key: 'board_temperature',
+    label: 'Avionics Board Temp',
+    unit: '°C',
+    subsystemKey: 'thermal',
+    subsystemLabel: 'Thermal Control System (TCS)',
+    getValue: (t) => (t ? t.temperature - 3.2 : 18.2),
+    formatValue: (v) => `${v.toFixed(1)} °C`,
+    getStatus: (v): StatusType => (v >= -5 && v <= 30 ? 'ONLINE' : v <= 40 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +0.5,
+    historyKey: 'temperature',
+  },
+
+  // COMMS Group
+  {
+    key: 'signal_strength',
+    label: 'RF Signal Strength',
+    unit: 'dBm',
+    subsystemKey: 'comms',
+    subsystemLabel: 'Communications (COMMS)',
+    getValue: (t) => t?.signal_strength ?? 88,
+    formatValue: (v) => `${v.toFixed(0)} dBm`,
+    getStatus: (v): StatusType => (v >= 70 ? 'ONLINE' : v >= 50 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: -2,
+    historyKey: 'signal_strength',
+  },
+
+  // GNC Group
+  {
+    key: 'altitude',
+    label: 'Orbital Altitude',
+    unit: 'km',
+    subsystemKey: 'navigation',
+    subsystemLabel: 'Guidance, Navigation & Control (GNC)',
+    getValue: (t) => t?.altitude ?? 408.2,
+    formatValue: (v) => `${v.toFixed(1)} km`,
+    getStatus: (v): StatusType => (v >= 380 && v <= 430 ? 'ONLINE' : 'WARNING'),
+    predictedOffset: -0.3,
+    historyKey: 'altitude',
+  },
+  {
+    key: 'speed',
+    label: 'Orbital Velocity',
+    unit: 'm/s',
+    subsystemKey: 'navigation',
+    subsystemLabel: 'Guidance, Navigation & Control (GNC)',
+    getValue: (t) => t?.speed ?? 7660,
+    formatValue: (v) => `${v.toFixed(0)} m/s`,
+    getStatus: (v): StatusType => (v >= 7400 && v <= 7900 ? 'ONLINE' : 'WARNING'),
+    predictedOffset: +2,
+    historyKey: 'speed',
+  },
+  {
+    key: 'gyroscope',
+    label: 'Gyro Drift Rate',
+    unit: '°/h',
+    subsystemKey: 'navigation',
+    subsystemLabel: 'Guidance, Navigation & Control (GNC)',
+    getValue: (t) => (t ? Math.abs(t.speed - 7660) * 0.005 + 0.02 : 0.02),
+    formatValue: (v) => `${v.toFixed(3)} °/h`,
+    getStatus: (v): StatusType => (v <= 0.05 ? 'ONLINE' : v <= 0.1 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +0.005,
+    historyKey: 'speed',
+  },
+
+  // CDH Group
+  {
+    key: 'memory_usage',
+    label: 'RAM Allocation',
+    unit: '%',
+    subsystemKey: 'obc',
+    subsystemLabel: 'Command & Data Handling (CDH)',
+    getValue: (_, sys) => sys?.memory_usage ?? 58,
+    formatValue: (v) => `${v.toFixed(1)}%`,
+    getStatus: (v): StatusType => (v <= 75 ? 'ONLINE' : v <= 88 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: +1.2,
+    historyKey: 'battery',
+  },
+  {
+    key: 'processor_load',
+    label: 'OBC CPU Load',
+    unit: '%',
+    subsystemKey: 'obc',
+    subsystemLabel: 'Command & Data Handling (CDH)',
+    getValue: (_, sys) => sys?.cpu_usage ?? 34,
+    formatValue: (v) => `${v.toFixed(0)}%`,
+    getStatus: (v): StatusType => (v <= 70 ? 'ONLINE' : v <= 85 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: -0.5,
+    historyKey: 'battery',
+  },
+
+  // PROP Group
+  {
+    key: 'fuel_remaining',
+    label: 'Propellant Reserve',
+    unit: '%',
+    subsystemKey: 'propulsion',
+    subsystemLabel: 'Propulsion (PROP)',
+    getValue: (t) => (t ? Math.max(15, 72.4 - (Date.now() % 100000) / 10000) : 72.4),
+    formatValue: (v) => `${v.toFixed(1)}%`,
+    getStatus: (v): StatusType => (v >= 40 ? 'ONLINE' : v >= 20 ? 'WARNING' : 'CRITICAL'),
+    predictedOffset: -0.2,
+    historyKey: 'battery',
+  },
+] as const;
+
+export const SENSOR_GROUPS: readonly SensorGroup[] = [
+  {
+    subsystemKey: 'power',
+    subsystemLabel: 'Electrical Power System (EPS)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'power'),
+  },
+  {
+    subsystemKey: 'thermal',
+    subsystemLabel: 'Thermal Control System (TCS)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'thermal'),
+  },
+  {
+    subsystemKey: 'comms',
+    subsystemLabel: 'Communications (COMMS)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'comms'),
+  },
+  {
+    subsystemKey: 'navigation',
+    subsystemLabel: 'Guidance & Navigation (GNC)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'navigation'),
+  },
+  {
+    subsystemKey: 'obc',
+    subsystemLabel: 'Command & Data Handling (CDH)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'obc'),
+  },
+  {
+    subsystemKey: 'propulsion',
+    subsystemLabel: 'Propulsion System (PROP)',
+    sensors: SENSOR_DEFINITIONS.filter((s) => s.subsystemKey === 'propulsion'),
+  },
+] as const;

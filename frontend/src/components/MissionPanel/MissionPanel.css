@@ -1,0 +1,66 @@
+.mission-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding-left: 0;
+  box-sizing: border-box;
+}
+
+.mission-panel.loading {
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text-tertiary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  animation: pulseGlow 2s infinite;
+}
+
+.metrics-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  overflow: hidden;
+  padding-right: 0;
+  padding-bottom: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel-header-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.panel-header-btn:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.panel-header-btn:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+}
+
+@media (max-width: 1200px) {
+  .mission-panel {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission-panel {
+    width: 100%;
+    padding-left: 0;
+  }
+}

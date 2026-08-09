@@ -1,0 +1,60 @@
+.mission-layout {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+}
+
+.layout-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.layout-body {
+  display: flex;
+  flex: 1;
+  min-height: 0; /* Important for scrollable children */
+}
+
+.layout-main {
+  flex: 1;
+  display: flex;
+  padding: var(--space-4);
+  gap: var(--space-4);
+  min-width: 0; /* Prevents flex children from overflowing */
+  position: relative;
+  overflow: hidden;
+}
+
+.layout-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-footer {
+  height: 320px;
+  border-top: 1px solid var(--color-border);
+  background: rgba(10, 14, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+
+@media (max-width: 1024px) {
+  .layout-main {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  
+  .layout-workspace {
+    flex: none;
+    height: 400px;
+  }
+}

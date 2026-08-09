@@ -1,0 +1,182 @@
+/* ============================================================
+   OrbitalOps AI — Glassmorphism Utilities
+   Translucent surface treatments for mission-control UI
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Standard translucent panel
+   ---------------------------------------------------------- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* ----------------------------------------------------------
+   Elevated card variant — opaque backing, hover glow
+   ---------------------------------------------------------- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------
+   Header — bottom edge glow
+   ---------------------------------------------------------- */
+.glass-header {
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(0, 212, 255, 0.08),
+    var(--shadow-sm);
+  position: relative;
+  z-index: 100;
+  transition:
+    background var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* ----------------------------------------------------------
+   Sidebar — right-edge glow line
+   ---------------------------------------------------------- */
+.glass-sidebar {
+  background: rgba(10, 14, 39, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    1px 0 0 rgba(0, 212, 255, 0.06),
+    var(--shadow-sm);
+  position: relative;
+  z-index: 50;
+  transition:
+    background var(--transition-base),
+    width var(--transition-slow);
+}
+
+/* ----------------------------------------------------------
+   Form input
+   ---------------------------------------------------------- */
+.glass-input {
+  background: rgba(10, 14, 39, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-base);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.glass-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.glass-input:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  background: rgba(15, 21, 53, 0.92);
+}
+
+.glass-input:focus {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+  background: rgba(15, 21, 53, 0.96);
+}
+
+/* ----------------------------------------------------------
+   Button
+   ---------------------------------------------------------- */
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(0, 212, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-accent-blue);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.glass-button:hover {
+  background: rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.25);
+}
+
+.glass-button:active {
+  background: rgba(0, 212, 255, 0.28);
+  border-color: rgba(0, 212, 255, 0.6);
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.glass-button:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------
+   Horizontal divider with gradient fade
+   ---------------------------------------------------------- */
+.glass-divider {
+  height: 1px;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(0, 212, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent
+  );
+  margin: var(--space-4) 0;
+}

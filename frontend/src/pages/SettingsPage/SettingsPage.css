@@ -1,0 +1,156 @@
+/* ============================================================================
+   Operations Configuration Center — Workspace CSS
+   Uses OrbitalOps Design System tokens exclusively.
+   ============================================================================ */
+
+/* --- Section Wrapper --- */
+.cfg-section {
+  margin-bottom: var(--space-6);
+}
+
+.cfg-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cfg-section-header h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cfg-section-header .section-icon {
+  color: var(--color-accent-blue);
+  display: flex;
+  align-items: center;
+}
+
+/* --- Form Layout Grid --- */
+.cfg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .cfg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cfg-field label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+}
+
+.cfg-field input,
+.cfg-field select,
+.cfg-field textarea {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+
+.cfg-field input:focus,
+.cfg-field select:focus,
+.cfg-field textarea:focus {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 8px var(--color-glow-blue);
+}
+
+/* --- Switch / Toggle Field --- */
+.cfg-toggle-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.cfg-toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cfg-toggle-lbl {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.cfg-toggle-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.cfg-toggle-input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent-blue);
+  cursor: pointer;
+}
+
+/* --- Diagnostics Grid --- */
+.cfg-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 1000px) {
+  .cfg-diag-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cfg-diag-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+/* --- Tech Stack Badges --- */
+.cfg-tech-grid {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cfg-tech-badge {
+  padding: 4px var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family-mono);
+  color: var(--color-accent-blue);
+}

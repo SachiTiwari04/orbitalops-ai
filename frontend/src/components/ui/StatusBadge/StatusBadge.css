@@ -1,0 +1,121 @@
+/* ============================================================
+   StatusBadge — inline status pill indicator
+   ============================================================ */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full, 9999px);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ---- Dot ---- */
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Pulse animation on dot */
+.pulse .badge-dot {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.3);
+  }
+}
+
+/* ---- Status: nominal (green) ---- */
+.status-badge.status-nominal {
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.18);
+  color: var(--color-accent-green);
+}
+.status-badge.status-nominal .badge-dot {
+  background: var(--color-accent-green);
+  box-shadow: 0 0 6px var(--color-accent-green);
+}
+
+/* ---- Status: warning (amber) ---- */
+.status-badge.status-warning {
+  background: rgba(255, 170, 0, 0.08);
+  border: 1px solid rgba(255, 170, 0, 0.18);
+  color: var(--color-accent-amber);
+}
+.status-badge.status-warning .badge-dot {
+  background: var(--color-accent-amber);
+  box-shadow: 0 0 6px var(--color-accent-amber);
+}
+
+/* ---- Status: critical (red) ---- */
+.status-badge.status-critical {
+  background: rgba(255, 68, 102, 0.08);
+  border: 1px solid rgba(255, 68, 102, 0.18);
+  color: var(--color-accent-red);
+}
+.status-badge.status-critical .badge-dot {
+  background: var(--color-accent-red);
+  box-shadow: 0 0 6px var(--color-accent-red);
+}
+
+/* ---- Status: info (blue) ---- */
+.status-badge.status-info {
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  color: var(--color-accent-blue);
+}
+.status-badge.status-info .badge-dot {
+  background: var(--color-accent-blue);
+  box-shadow: 0 0 6px var(--color-accent-blue);
+}
+
+/* ---- Status: offline (gray) ---- */
+.status-badge.status-offline {
+  background: rgba(90, 97, 120, 0.08);
+  border: 1px solid rgba(90, 97, 120, 0.18);
+  color: var(--color-text-tertiary);
+}
+.status-badge.status-offline .badge-dot {
+  background: var(--color-text-tertiary);
+  box-shadow: none;
+}
+
+/* ---- Size: sm ---- */
+.status-badge.size-sm {
+  font-size: var(--font-size-xs);
+  padding: var(--space-1) calc(var(--space-1) * 1.5);
+}
+.status-badge.size-sm .badge-dot {
+  width: 5px;
+  height: 5px;
+}
+
+/* ---- Size: md (default) ---- */
+/* Uses base styles above */
+
+/* ---- Size: lg ---- */
+.status-badge.size-lg {
+  font-size: var(--font-size-sm);
+  padding: calc(var(--space-1) * 1.5) var(--space-3);
+}
+.status-badge.size-lg .badge-dot {
+  width: 7px;
+  height: 7px;
+}

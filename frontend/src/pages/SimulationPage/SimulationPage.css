@@ -1,0 +1,271 @@
+/* ============================================================================
+   Mission Simulation & What-If Analysis Center — Workspace CSS
+   Uses OrbitalOps Design System tokens exclusively.
+   ============================================================================ */
+
+/* --- Section Wrapper --- */
+.sim-section {
+  margin-bottom: var(--space-6);
+}
+
+.sim-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sim-section-header h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sim-section-header .section-icon {
+  color: var(--color-accent-blue);
+  display: flex;
+  align-items: center;
+}
+
+/* --- 3D Spatial Simulation Canvas Container --- */
+.sim-scene-container {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+}
+
+.sim-scene-hud {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+.sim-scene-hud-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sim-scene-hud-lbl {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sim-scene-hud-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* --- Scenario Builder Sliders --- */
+.sim-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .sim-builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.sim-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sim-slider-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.sim-slider-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  color: var(--color-accent-blue);
+}
+
+.sim-slider-field input[type='range'] {
+  width: 100%;
+  accent-color: var(--color-accent-blue);
+  cursor: pointer;
+}
+
+/* --- Playback Control Scrubber --- */
+.sim-playback-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.sim-playback-btn {
+  padding: var(--space-2);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.sim-playback-btn:hover {
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.sim-scrubber-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sim-scrubber-track input[type='range'] {
+  flex: 1;
+  accent-color: var(--color-accent-green);
+  cursor: pointer;
+}
+
+.sim-time-display {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+  min-width: 80px;
+}
+
+/* --- SOP Checklist Grid --- */
+.sim-sop-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sim-sop-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sim-sop-item:hover {
+  border-color: var(--color-border-hover);
+}
+
+.sim-sop-item.applied {
+  border-color: var(--color-accent-green);
+  background: rgba(0, 255, 136, 0.04);
+}
+
+.sim-sop-checkbox {
+  margin-top: 2px;
+  accent-color: var(--color-accent-green);
+  cursor: pointer;
+}
+
+/* --- Form Modal Grid --- */
+.sim-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .sim-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sim-form-field label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+}
+
+.sim-form-field input,
+.sim-form-field select,
+.sim-form-field textarea {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+
+.sim-form-field input:focus,
+.sim-form-field select:focus,
+.sim-form-field textarea:focus {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 8px var(--color-glow-blue);
+}
+
+/* --- Charts Grid --- */
+.sim-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .sim-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

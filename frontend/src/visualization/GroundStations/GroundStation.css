@@ -1,0 +1,68 @@
+/* Ground Station 3D HTML Overlay Styles */
+.gs-marker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+  opacity: 0.85;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.gs-marker:hover,
+.gs-marker.hovered {
+  opacity: 1;
+  transform: scale(1.1);
+  z-index: 9999;
+}
+
+.gs-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-accent-blue), 0 0 20px var(--color-accent-blue);
+  transition: transform 0.2s ease;
+}
+
+.gs-marker.inactive .gs-dot {
+  background-color: var(--color-accent-amber);
+  box-shadow: 0 0 10px var(--color-accent-amber);
+}
+
+.gs-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: rgba(10, 15, 30, 0.85);
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.gs-code {
+  color: var(--color-accent-blue);
+}
+
+.gs-name {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  padding-left: 6px;
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-2px); }
+  to { opacity: 1; transform: translateX(0); }
+}

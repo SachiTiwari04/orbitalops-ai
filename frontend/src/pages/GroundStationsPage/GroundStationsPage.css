@@ -1,0 +1,323 @@
+/* ============================================================================
+   Ground Station Operations Center — Workspace CSS
+   Uses OrbitalOps Design System tokens exclusively.
+   ============================================================================ */
+
+/* --- Section Wrapper --- */
+.gs-section {
+  margin-bottom: var(--space-6);
+}
+
+.gs-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gs-section-header h2 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.gs-section-header .section-icon {
+  color: var(--color-accent-blue);
+  display: flex;
+  align-items: center;
+}
+
+/* --- 3D Spatial Map Container --- */
+.gs-map-container {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+}
+
+.gs-map-hud {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+
+.gs-map-hud-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gs-map-hud-lbl {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gs-map-hud-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* --- Table Controls Bar --- */
+.gs-table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.gs-search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  flex: 1;
+  min-width: 240px;
+  max-width: 400px;
+}
+
+.gs-search-box input {
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  outline: none;
+  width: 100%;
+}
+
+.gs-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gs-select {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-xs);
+  outline: none;
+  cursor: pointer;
+}
+
+.gs-select option {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+/* --- Pass Predictor Grid --- */
+.gs-predictor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .gs-predictor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .gs-predictor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gs-pass-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gs-pass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gs-pass-sat {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.gs-pass-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.gs-pass-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs-pass-lbl {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+}
+
+.gs-pass-val {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+}
+
+/* --- Detail Drawer Layout --- */
+.gs-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gs-detail-section {
+  padding: var(--space-4);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.gs-detail-section h3 {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-3) 0;
+}
+
+.gs-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.gs-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs-detail-lbl {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+}
+
+.gs-detail-val {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-mono);
+  color: var(--color-text-primary);
+}
+
+/* --- Form Modal Grid --- */
+.gs-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .gs-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gs-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gs-form-field label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+}
+
+.gs-form-field input,
+.gs-form-field select,
+.gs-form-field textarea {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+
+.gs-form-field input:focus,
+.gs-form-field select:focus,
+.gs-form-field textarea:focus {
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 0 8px var(--color-glow-blue);
+}
+
+/* --- Actions Bar --- */
+.gs-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.gs-actions-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* --- Charts Grid --- */
+.gs-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .gs-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

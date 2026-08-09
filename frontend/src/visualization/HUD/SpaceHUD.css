@@ -1,0 +1,110 @@
+.space-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50; /* Above canvas, below dashboard overlays */
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hud-corners {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: rgba(0, 212, 255, 0.3);
+  border-style: solid;
+  transition: all var(--transition-base);
+}
+
+.top-left { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.top-right { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.bottom-left { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.bottom-right { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.hud-element {
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 14, 39, 0.4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hud-top-left {
+  align-self: flex-start;
+  border-left: 2px solid var(--color-accent-blue);
+}
+
+.hud-top-right {
+  align-self: flex-end;
+  border-right: 2px solid var(--color-accent-blue);
+}
+
+.hud-bottom-left {
+  align-self: flex-start;
+  border-left: 2px solid var(--color-accent-blue);
+}
+
+.hud-bottom-right {
+  align-self: flex-end;
+  text-align: right;
+  border-right: 2px solid var(--color-accent-green);
+}
+
+.hud-label {
+  font-family: var(--font-family-mono);
+  font-size: 9px;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.1em;
+}
+
+.hud-value {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+}
+
+.mt-2 {
+  margin-top: var(--space-2);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.hud-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  opacity: 0.15;
+}
+
+.hud-crosshair::before,
+.hud-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--color-accent-blue);
+}
+
+.hud-crosshair::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.hud-crosshair::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
