@@ -13,39 +13,9 @@
 **Student ID / Roll No.:** 1DT23CS187  
 **Department:** Department of Computer Science & Engineering  
 **Institution:** Dayananda Sagar Academy of Technology and Management
+
 **Host Organization:** BSERC Space Research Division  
 **Date of Submission:** 10 August 2026  
-
----
-
-\newpage
-
-## CERTIFICATE
-
-This is to certify that the technical report titled **"OrbitalOps AI: An AI-Powered Mission Operations Platform using an Explainable Digital Twin for Satellite Health Monitoring, Predictive Analytics, Mission Simulation, and Operator Decision Support"** is a bona fide record of the work carried out by **Sachi Tiwari** in partial fulfillment of the requirements for the **BSERC DEF-SPACE SUMMER INTERNSHIP 2026**.
-
-The work documented herein has been carried out under supervision and meets the technical and academic standards required for internship project submission.
-
-<br><br><br>
-
-________________________________________  
-**Internal Guide / Mentor**  
-[Name & Designation]  
-Department of Aerospace Engineering  
-
-<br><br><br>
-
-________________________________________  
-**External Examiner / Co-ordinator**  
-[Name & Designation]  
-BSERC Space Research Division  
-
-<br><br><br>
-
-________________________________________  
-**Head of Department**  
-[Name & Designation]  
-Department of Computer Science & Engineering  
 
 ---
 
