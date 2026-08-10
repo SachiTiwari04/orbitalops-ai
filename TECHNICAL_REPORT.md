@@ -5,17 +5,16 @@
 **A Technical Internship Project Report**
 
 *Submitted in partial fulfillment of the requirements for the*  
-**BSERC SPACE INTERNSHIP PROGRAM 2026**
+**BSERC DEF-SPACE SUMMER INTERNSHIP 2026**
 
 <br>
 
 **Author / Intern:** Sachi Tiwari  
-**Student ID / Roll No.:** [Student ID Placeholder]  
-**Department:** Department of Computer Science & Aerospace Engineering  
-**Institution:** [Institution Name Placeholder]  
+**Student ID / Roll No.:** 1DT23CS187  
+**Department:** Department of Computer Science & Engineering  
+**Institution:** Dayananda Sagar Academy of Technology and Management
 **Host Organization:** BSERC Space Research Division  
-**Project Mentor / Guide:** [Guide/Mentor Name Placeholder]  
-**Date of Submission:** August 2026  
+**Date of Submission:** 10 August 2026  
 
 ---
 
@@ -23,7 +22,7 @@
 
 ## CERTIFICATE
 
-This is to certify that the technical report titled **"OrbitalOps AI: An AI-Powered Mission Operations Platform using an Explainable Digital Twin for Satellite Health Monitoring, Predictive Analytics, Mission Simulation, and Operator Decision Support"** is a bona fide record of the work carried out by **Sachi Tiwari** in partial fulfillment of the requirements for the **BSERC Space Internship Program 2026**.
+This is to certify that the technical report titled **"OrbitalOps AI: An AI-Powered Mission Operations Platform using an Explainable Digital Twin for Satellite Health Monitoring, Predictive Analytics, Mission Simulation, and Operator Decision Support"** is a bona fide record of the work carried out by **Sachi Tiwari** in partial fulfillment of the requirements for the **BSERC DEF-SPACE SUMMER INTERNSHIP 2026**.
 
 The work documented herein has been carried out under supervision and meets the technical and academic standards required for internship project submission.
 
@@ -54,18 +53,14 @@ Department of Computer Science & Engineering
 
 ## ACKNOWLEDGEMENT
 
-I express my sincere gratitude to the **BSERC Space Research Division** for providing the opportunity to undertake the **BSERC Space Internship Program 2026**. This internship has provided invaluable domain exposure to space systems software engineering, satellite telemetry operations, and mission control architectures.
-
-I extend my deepest appreciation to my project guide and mentor, **[Guide/Mentor Name Placeholder]**, for their continuous encouragement, technical insights, and guidance throughout the design and development of **OrbitalOps AI**. Their expertise in satellite mission operations and software systems was instrumental in shaping the technical scope of this project.
-
-I am also thankful to the faculty members of the Department of Computer Science and Aerospace Engineering at **[Institution Name Placeholder]** for their academic support and foundation.
+I express my sincere gratitude to the BSERC Space Research Division for providing the opportunity to undertake the Def-Space Summer Internship 2026. The internship provided valuable exposure to Generative AI, defence-space applications, AI-based intelligence systems, cybersecurity in space ecosystems, and emerging aerospace technologies. It also provided an opportunity to apply these concepts through the development of OrbitalOps AI, a mission operations platform for satellite health monitoring, telemetry analysis, anomaly detection, predictive assessment, and operator decision support.
 
 Finally, I acknowledge the vibrant open-source space software and web development communities whose computational tools, frameworks, and open specifications made the realization of this platform possible.
 
 <br>
 
 **Sachi Tiwari**  
-*BSERC Space Engineering Intern*  
+*Def-Space Summer Intern*  
 
 ---
 
@@ -431,7 +426,7 @@ The tech stack was selected to achieve high performance, type safety, modular de
 Central overview displaying overall spacecraft health score, active telemetry alarms, current orbital phase (Day/Eclipse), telemetry ingestion status, and key subsystem metrics.
 
 ### 8.2 Telemetry Ingestion & Stream Inspector
-Provides high-density 2D time-series charts (EPS voltage, TCS temperatures, ADCS rates) with overlayed upper/lower limit safety bounds, supporting historical pan/zoom inspection.
+Provides high-density 2D time-series charts (EPS voltage, TCS temperatures, ADCS rates) with overlaid upper/lower limit safety bounds, supporting historical pan/zoom inspection.
 
 ### 8.3 Explainable 3D Digital Twin Visualizer
 An interactive 3D WebGL stage rendering a spacecraft model. Component surfaces dynamically change color based on subsystem health and thermal gradients, allowing flight controllers to visually localize anomalies.
@@ -659,7 +654,7 @@ Integrating a Retrieval-Augmented Generation (RAG) Large Language Model copilot 
 
 ## 14.0 CONCLUSION
 
-The **OrbitalOps AI** project successfully developed and validated a prototype AI-powered satellite mission operations platform featuring an Explainable Digital Twin. Developed during the **BSERC Space Internship Program 2026**, the platform demonstrates how modern asynchronous web architectures, WebGL 3D graphics, statistical anomaly detection, and explainable decision support can address the challenges of operator telemetry overload and black-box AI skepticism.
+The **OrbitalOps AI** project successfully developed and validated a prototype AI-powered satellite mission operations platform featuring an Explainable Digital Twin. Developed during the **BSERC DEF-SPACE SUMMER INTERNSHIP 2026**, the platform demonstrates how modern asynchronous web architectures, WebGL 3D graphics, statistical anomaly detection, and explainable decision support can address the challenges of operator telemetry overload and black-box AI skepticism.
 
 By coupling high-frequency telemetry processing with interactive 3D physical modeling and transparent diagnostic rationale, OrbitalOps AI provides an extensible foundation for future research and development in space systems software. The system successfully meets all stated project objectives and establishes a solid engineering framework for next-generation satellite fleet management.
 
