@@ -380,7 +380,7 @@ npm run build
 
 ## Contributors
 
-* **Sachi Tiwari** - *Space Systems Software Engineering Intern* - [BSERC Space Internship 2026](#)
+* **Sachi Tiwari** - *Def-Space Summer Intern* - [BSERC Def-Space Summer Internship 2026](#)
 
 ---
 
