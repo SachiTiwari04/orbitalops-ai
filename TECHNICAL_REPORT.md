@@ -14,7 +14,7 @@
 **Department:** Department of Computer Science & Engineering  
 **Institution:** Dayananda Sagar Academy of Technology and Management
 
-**Host Organization:** BSERC Space Research Division  
+**Host Organization:** BSERC 
 **Date of Submission:** 10 August 2026  
 
 ---
@@ -23,7 +23,7 @@
 
 ## ACKNOWLEDGEMENT
 
-I express my sincere gratitude to the BSERC Space Research Division for providing the opportunity to undertake the Def-Space Summer Internship 2026. The internship provided valuable exposure to Generative AI, defence-space applications, AI-based intelligence systems, cybersecurity in space ecosystems, and emerging aerospace technologies. It also provided an opportunity to apply these concepts through the development of OrbitalOps AI, a mission operations platform for satellite health monitoring, telemetry analysis, anomaly detection, predictive assessment, and operator decision support.
+I express my sincere gratitude to the BSERC for providing the opportunity to undertake the Def-Space Summer Internship 2026. The internship provided valuable exposure to Generative AI, defence-space applications, AI-based intelligence systems, cybersecurity in space ecosystems, and emerging aerospace technologies. It also provided an opportunity to apply these concepts through the development of OrbitalOps AI, a mission operations platform for satellite health monitoring, telemetry analysis, anomaly detection, predictive assessment, and operator decision support.
 
 Finally, I acknowledge the vibrant open-source space software and web development communities whose computational tools, frameworks, and open specifications made the realization of this platform possible.
 
