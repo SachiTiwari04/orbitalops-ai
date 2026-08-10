@@ -324,32 +324,275 @@ Open your browser at **`http://localhost:5173`** to access the operations consol
 
 ---
 
-<details>
-<summary><b>Click to view Screenshots & Visual Tour</b></summary>
+## Platform Interface Tour (Screenshots 1 – 36 in Sequence)
+
+Below is the complete sequence of **36 operational screenshots** demonstrating every feature, interactive 3D view, sub-panel, modal, and diagnostic tool across OrbitalOps AI:
+
+---
+
+### 🛰️ Module 1: Operations Dashboard
+
+#### 1. Operations Dashboard Overview & 3D Earth View
+*Real-time satellite position, 3D Earth orbit visualization, live telemetry parameters, and signal quality metrics.*
+<br>
+<img src="docs/images/01_dashboard_overview.png" alt="01 Operations Dashboard Overview" width="100%" />
 
 <br>
 
-### 1. Operations Dashboard
-*Displays system-wide status, telemetry overview, and alert counters.*
-![Dashboard View](docs/images/dashboard.png)
+#### 2. Subsystem Metrics & System Logs
+*CPU & Memory usage gauges, continuous system uptime counter, and real-time AI subsystem events log.*
+<br>
+<img src="docs/images/02_dashboard_metrics_logs.png" alt="02 Subsystem Metrics & System Logs" width="100%" />
 
-### 2. 3D Digital Twin Visualizer
-*Renders interactive satellite orientation and subsystem state heatmaps.*
-![Digital Twin View](docs/images/digital-twin.png)
+---
 
-### 3. Telemetry Stream Inspector
-*Time-series graphs monitoring EPS, TCS, and ADCS telemetry channels.*
-![Telemetry Inspector](docs/images/telemetry.png)
+### 📡 Module 2: Satellite Management & Fleet Operations
 
-### 4. Predictive Analytics & Anomaly Panel
-*Statistical anomaly detection alerts and explainable operator diagnostics.*
-![Analytics View](docs/images/analytics.png)
+#### 3. Fleet KPI & Operations Overview
+*Constellation-wide health overview, active/warning/critical satellite counters, and link availability metrics.*
+<br>
+<img src="docs/images/03_fleet_overview.png" alt="03 Fleet KPI & Operations Overview" width="100%" />
 
-### 5. Ground Station Tracking
-*Ground station pass predictions and signal quality analytics.*
-![Ground Station View](docs/images/ground-stations.png)
+<br>
 
-</details>
+#### 4. Active Constellation Registry
+*Filterable constellation table with NORAD IDs, orbit types, battery levels, RF signal strength, and quick actions.*
+<br>
+<img src="docs/images/04_fleet_constellation_registry.png" alt="04 Active Constellation Registry" width="100%" />
+
+<br>
+
+#### 5. Spacecraft State Vector Drawer
+*Detailed state vector inspection drawer showing spacecraft subsystem telemetry and health scores.*
+<br>
+<img src="docs/images/05_satellite_detail_drawer.png" alt="05 Spacecraft State Vector Drawer" width="100%" />
+
+<br>
+
+#### 6. Subsystem Detailed Telemetry View
+*Granular channel breakdown for power, thermal, ADCS, and comms for selected spacecraft.*
+<br>
+<img src="docs/images/06_satellite_subsystem_telemetry.png" alt="06 Subsystem Detailed Telemetry View" width="100%" />
+
+<br>
+
+#### 7. Command History & Pass Schedule
+*Timeline of operator commands executed, ground link pass windows, and downlink logs.*
+<br>
+<img src="docs/images/07_satellite_command_history.png" alt="07 Command History & Pass Schedule" width="100%" />
+
+<br>
+
+#### 8. Add / Register Spacecraft Modal
+*Interface to onboard new satellites into the constellation registry with custom parameters.*
+<br>
+<img src="docs/images/08_add_satellite_modal.png" alt="08 Add Spacecraft Modal" width="100%" />
+
+<br>
+
+#### 9. Mission Intelligence & Health Scoring
+*AI-driven spacecraft health scoring index and predictive trend summary.*
+<br>
+<img src="docs/images/09_mission_intelligence_score.png" alt="09 Mission Intelligence & Health Scoring" width="100%" />
+
+<br>
+
+#### 10. AI Mission Copilot Assistant
+*Natural-language conversational copilot assisting operators with quick status queries and SOP recommendations.*
+<br>
+<img src="docs/images/10_mission_copilot_assistant.png" alt="10 AI Mission Copilot Assistant" width="100%" />
+
+---
+
+### 📈 Module 3: Telemetry Stream Inspector
+
+#### 11. Live Telemetry Streams
+*High-density time-series plots monitoring EPS (voltage/current), TCS (thermal nodes), and ADCS channels in real time.*
+<br>
+<img src="docs/images/11_telemetry_live_streams.png" alt="11 Live Telemetry Streams" width="100%" />
+
+<br>
+
+#### 12. Historical Telemetry Trends
+*Long-term parameter drift trends with customizable time ranges and multi-sensor overlays.*
+<br>
+<img src="docs/images/12_telemetry_historical_trends.png" alt="12 Historical Telemetry Trends" width="100%" />
+
+<br>
+
+#### 13. Subsystem Limit Bounds & Thresholds
+*Visual upper/lower safety limits, redline boundaries, and active threshold violation indicators.*
+<br>
+<img src="docs/images/13_telemetry_channel_limits.png" alt="13 Subsystem Limit Bounds & Thresholds" width="100%" />
+
+<br>
+
+#### 14. Telemetry Stream Filtering & Data Export
+*Channel selection controls, streaming sample rate configuration, and CSV/JSON dataset exporter.*
+<br>
+<img src="docs/images/14_telemetry_export_filter.png" alt="14 Telemetry Stream Filtering & Data Export" width="100%" />
+
+---
+
+### 🧊 Module 4: 3D Digital Twin Visualizer
+
+#### 15. 3D Digital Twin Viewport
+*Interactive 60 FPS WebGL satellite model with real-time attitude orientation and orbit trajectory vectors.*
+<br>
+<img src="docs/images/15_digital_twin_3d_view.png" alt="15 3D Digital Twin Viewport" width="100%" />
+
+<br>
+
+#### 16. Subsystem Thermal Heatmap Mode
+*Surface thermal gradient map showing temperature distribution across bus panels and payload instruments.*
+<br>
+<img src="docs/images/16_digital_twin_thermal_heatmap.png" alt="16 Subsystem Thermal Heatmap Mode" width="100%" />
+
+<br>
+
+#### 17. Component Structure & Subsystem Diagnostics
+*Interactive component breakdown revealing internal battery packs, reaction wheels, and transponders.*
+<br>
+<img src="docs/images/17_digital_twin_exploded_view.png" alt="17 Component Structure & Subsystem Diagnostics" width="100%" />
+
+<br>
+
+#### 18. Solar Array & Power Vector Tracking
+*Solar vector alignment indicator and panel deployment state visualization.*
+<br>
+<img src="docs/images/18_digital_twin_vector_tracking.png" alt="18 Solar Array & Power Vector Tracking" width="100%" />
+
+<br>
+
+#### 19. Digital Twin Telemetry State Sync
+*Live synchronization panel mapping incoming telemetry frames directly to physical twin state variables.*
+<br>
+<img src="docs/images/19_digital_twin_telemetry_sync.png" alt="19 Digital Twin Telemetry State Sync" width="100%" />
+
+<br>
+
+#### 20. Diagnostics Rationale & State Overview
+*On-screen diagnostic overlay providing physical context for out-of-family parameter anomalies.*
+<br>
+<img src="docs/images/20_digital_twin_diagnostics_panel.png" alt="20 Diagnostics Rationale & State Overview" width="100%" />
+
+<br>
+
+#### 21. Fullscreen WebGL Viewport
+*Immersive full-screen operations view with camera presets and light source angle controls.*
+<br>
+<img src="docs/images/21_digital_twin_fullscreen_view.png" alt="21 Fullscreen WebGL Viewport" width="100%" />
+
+---
+
+### 🌐 Module 5: Ground Station Tracking Network
+
+#### 22. Ground Station Network Map
+*Global map displaying ground station locations (Goldstone, Svalbard, Bangalore, Houston) and active contact cones.*
+<br>
+<img src="docs/images/22_ground_stations_map.png" alt="22 Ground Station Network Map" width="100%" />
+
+<br>
+
+#### 23. Pass Schedule & Contact Windows
+*Upcoming pass timetable with acquisition of signal (AOS), loss of signal (LOS), and maximum elevation angles.*
+<br>
+<img src="docs/images/23_ground_stations_pass_schedule.png" alt="23 Pass Schedule & Contact Windows" width="100%" />
+
+<br>
+
+#### 24. Signal Quality & RF Link Metrics
+*Downlink bitrate (Mbps), Signal-to-Noise Ratio (SNR), carrier frequency drift, and packet error rates.*
+<br>
+<img src="docs/images/24_ground_stations_signal_link.png" alt="24 Signal Quality & RF Link Metrics" width="100%" />
+
+<br>
+
+#### 25. Goldstone GS-1 Station Details
+*Tracking status, dish elevation profile, and active pass telemetry for Goldstone Deep Space Communications Complex.*
+<br>
+<img src="docs/images/25_ground_station_detail_goldstone.png" alt="25 Goldstone GS-1 Station Details" width="100%" />
+
+<br>
+
+#### 26. Svalbard SVB-01 Station Details
+*Polar pass tracking metrics and downlink status for Svalbard Satellite Station.*
+<br>
+<img src="docs/images/26_ground_station_detail_svalbard.png" alt="26 Svalbard SVB-01 Station Details" width="100%" />
+
+<br>
+
+#### 27. Ground Station Configuration Modal
+*RF routing setup, transponder pairing, and ground link priority configuration.*
+<br>
+<img src="docs/images/27_ground_station_config_modal.png" alt="27 Ground Station Configuration Modal" width="100%" />
+
+---
+
+### 🧠 Module 6: Explainable AI & Predictive Analytics
+
+#### 28. Analytics Command Center
+*Central intelligence hub aggregating anomaly detection streams, health indices, and predictive models.*
+<br>
+<img src="docs/images/28_analytics_command_center.png" alt="28 Analytics Command Center" width="100%" />
+
+<br>
+
+#### 29. Predictive Health Trend Forecasts
+*Multi-orbit time-series projections with confidence bands forecasting battery DoD and thermal equilibrium points.*
+<br>
+<img src="docs/images/29_analytics_predictive_trends.png" alt="29 Predictive Health Trend Forecasts" width="100%" />
+
+<br>
+
+#### 30. Explainable ODSS Diagnostic Card
+*Operator Decision Support System card explaining root causes, confidence levels, and severity classifications.*
+<br>
+<img src="docs/images/30_analytics_explainable_odss.png" alt="30 Explainable ODSS Diagnostic Card" width="100%" />
+
+<br>
+
+#### 31. Diagnostic Correlation Matrix
+*Cross-subsystem anomaly correlation tree mapping parameter dependencies and fault propagation paths.*
+<br>
+<img src="docs/images/31_analytics_diagnostic_correlation.png" alt="31 Diagnostic Correlation Matrix" width="100%" />
+
+<br>
+
+#### 32. SOP Execution & Action Panel
+*Structured Standard Operating Procedure (SOP) action checklist for flight controller emergency response.*
+<br>
+<img src="docs/images/32_analytics_sop_execution.png" alt="32 SOP Execution & Action Panel" width="100%" />
+
+---
+
+### 🧪 Module 7: What-If Simulation Sandbox
+
+#### 33. Simulation Sandbox Control Center
+*Interactive simulation controls for orbital parameters, eclipse duration, and fault injection scenarios.*
+<br>
+<img src="docs/images/33_simulation_sandbox_control.png" alt="33 Simulation Sandbox Control Center" width="100%" />
+
+<br>
+
+#### 34. Eclipse Transition & Thermal Excursion Run
+*Real-time simulation execution curve showing rapid battery discharge during shadow transit.*
+<br>
+<img src="docs/images/34_simulation_eclipse_transition.png" alt="34 Eclipse Transition & Thermal Excursion Run" width="100%" />
+
+<br>
+
+#### 35. Nominal vs Simulated Baseline Comparison
+*Comparative telemetry overlay contrasting nominal operational baseline against simulated failure modes.*
+<br>
+<img src="docs/images/35_simulation_baseline_comparison.png" alt="35 Nominal vs Simulated Baseline Comparison" width="100%" />
+
+<br>
+
+#### 36. Trade-Off Profile & Survivability Margin
+*Electrical vs RF trade-off curves and post-recovery mission survivability index calculation.*
+<br>
+<img src="docs/images/36_simulation_tradeoff_survivability.png" alt="36 Trade-Off Profile & Survivability Margin" width="100%" />
 
 ---
 
