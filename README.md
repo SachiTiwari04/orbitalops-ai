@@ -392,6 +392,6 @@ This project is licensed under the **MIT License** - see the [`LICENSE`](LICENSE
 
 ## Acknowledgements
 
-* **BSERC Space Internship 2026** — Guidance and domain mentorship for space software development.
+* **BSERC Def-Space Summer Internship 2026** — Guidance and domain mentorship for space software development.
 * **Open Source Aerospace Community** — Scientific software libraries and orbital mechanics reference materials.
 * **React Three Fiber & FastAPI Communities** — Robust open-source tooling for WebGL graphics and high-performance Python APIs.
