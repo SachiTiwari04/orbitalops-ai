@@ -46,6 +46,19 @@ The platform demonstrates how an **Explainable Digital Twin (X-DT)** can synthes
 
 ---
 
+## LLM Integration — Google Gemini
+
+The Python backend includes a Gemini diagnostic provider using the official `google-genai` SDK. It constructs contextual prompts from application state, requests JSON output, parses responses into a typed domain result, and maps provider and parsing errors to application exceptions.
+
+- [Gemini provider](backend/app/ai/gemini_provider.py): SDK integration, generation settings and response parsing.
+- [AI service](backend/app/services/ai_service.py): orchestration and provider abstraction.
+- [Configuration](backend/app/core/ai_config.py): environment-based configuration using `GEMINI_API_KEY`, with optional `GEMINI_MODEL`, `GEMINI_TEMPERATURE` and `GEMINI_MAX_OUTPUT_TOKENS`.
+- [Provider tests](backend/app/tests/test_gemini_provider.py): automated test cases for the provider.
+
+Configure the API key in the backend process environment; never commit credentials. RAG-backed manual retrieval remains future work.
+
+---
+
 ## Why OrbitalOps AI?
 
 Modern satellite constellations transmit high-frequency telemetry streams across multiple complex onboard subsystems. Traditional ground-based operations face several operational challenges:
@@ -62,6 +75,7 @@ Modern satellite constellations transmit high-frequency telemetry streams across
 
 - [Project Status](#project-status)
 - [Executive Overview](#executive-overview)
+- [LLM Integration](#llm-integration--google-gemini)
 - [Why OrbitalOps AI?](#why-orbitalops-ai)
 - [Key Capabilities](#key-capabilities)
 - [System Architecture](#system-architecture)
@@ -213,6 +227,7 @@ The AI and diagnostic workflow transforms raw telemetry frames into structured o
 | **Backend API** | FastAPI, Python 3.10+ | Asynchronous REST endpoints and WebSocket stream handlers. |
 | **Database & ORM** | PostgreSQL, SQLAlchemy 2.0 | Persistent storage for satellite metadata, historical telemetry, and system configs. |
 | **Database Migrations** | Alembic | Version-controlled database schema migrations. |
+| **LLM Provider** | Google Gemini (`google-genai`) | Contextual diagnostic generation and structured JSON parsing. |
 | **Analytics Core** | Python (NumPy, SciPy) | Numerical calculations, statistical anomaly detection, and trend prediction. |
 
 ---
