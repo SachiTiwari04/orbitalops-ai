@@ -304,6 +304,7 @@ OrbitalOps_AI/
    ```env
    DATABASE_URL=postgresql://user:password@localhost:5432/orbitalops_db
    ```
+   For Gemini-backed diagnostics, add `GEMINI_API_KEY=your_key_here` to the local backend `.env` file. Optional settings are `GEMINI_MODEL`, `GEMINI_TEMPERATURE` and `GEMINI_MAX_OUTPUT_TOKENS`. Never commit real keys.
 5. Execute database migrations:
    ```bash
    alembic upgrade head
@@ -616,7 +617,7 @@ Below is the complete sequence of **36 operational screenshots** demonstrating e
 To verify backend services and API schemas:
 ```bash
 cd backend
-pytest tests/ -v
+python -m pytest app/tests/ -v
 ```
 
 To run frontend TypeScript checking and production build validation:
@@ -632,7 +633,7 @@ npm run build
 * **Live Telemetry & CCSDS Packet Integration:** Extend the ingestion pipeline to parse binary CCSDS (Consultative Committee for Space Data Systems) packets from ground hardware.
 * **SGP4 Orbital Propagator:** Integrate TLE (Two-Line Element) orbital propagation libraries for live ephemeris calculation.
 * **LLM Operator Assistant:** Explore RAG-backed natural language querying against satellite operations manuals and anomaly handling procedures.
-* **Containerized Deployment:** Package backend services and database setups with Docker Compose for simplified deployment.
+* **Containerized Deployment:** Package backend services and database setups with Docker Compose for simplified deployment. The current Compose file is a placeholder; use the manual setup above.
 
 ---
 
